@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Country Pulse — Briefing for Compensation</title>
+<meta name="claude:search" content="A country briefing app for India and 17 European countries. Pick a country to see five top news stories, economy, inflation, talent, labour legislation and compensation guidance that refresh daily after midnight, plus history, culture and Hofstede cultural dimensions, Harvard reading and an Excel download. Like a market intelligence dashboard for HR and total rewards teams.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#17202a;--mut:#5f6b76;--line:#e4dfd3;--acc:#c2410c;--acc2:#0f766e;--soft:#fff3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1418;--card:#171e25;--ink:#eef1f4;--mut:#9ba7b3;--line:#27313b;--acc:#fb923c;--acc2:#2dd4bf;--soft:#232019}}
+:root[data-theme="dark"]{--bg:#0f1418;--card:#171e25;--ink:#eef1f4;--mut:#9ba7b3;--line:#27313b;--acc:#fb923c;--acc2:#2dd4bf;--soft:#232019}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 118px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{padding:26px 16px 16px;max-width:1000px;margin:auto}
+.hi{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font:800 32px/1.1 Georgia,serif;margin:6px 0}
+.sub{color:var(--mut);font-size:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:1000px;margin:auto}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:1000px;margin:auto}
+.tabs a{flex:none;font-size:12px;color:var(--mut);text-decoration:none;padding:3px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+main{max-width:1000px;margin:auto;padding:0 16px 48px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.btn{border:0;background:var(--acc);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.stat{font-size:13px;color:var(--mut)}
+.cname{font:800 28px/1.2 Georgia,serif}.cmeta{color:var(--mut);font-size:14px}
+section{margin-top:30px}h2{font:700 22px/1.2 Georgia,serif;margin:0 0 4px}.lead{color:var(--mut);font-size:13px;margin:0 0 12px}
+.news{display:grid;gap:14px}@media(min-width:720px){.news{grid-template-columns:1fr 1fr}.news .card:first-child{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.art{height:110px;display:flex;align-items:center;justify-content:center;font-size:54px;position:relative;color:#fff}
+.art b{position:absolute;top:10px;left:12px;font-size:12px;background:rgba(0,0,0,.45);border-radius:99px;padding:2px 10px}
+.bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font:700 18px/1.25 Georgia,serif}.card p{margin:0;color:var(--mut);font-size:14px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.k small{color:var(--mut);font-size:12px;display:block}.k strong{font:700 19px/1.3 Georgia,serif;word-break:break-word}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}.panel h3{margin:0 0 8px;font-size:16px}.panel ul{margin:0;padding-left:18px}.panel li{margin:7px 0;font-size:15px}
+.two{display:grid;gap:12px}@media(min-width:720px){.two{grid-template-columns:1fr 1fr}}
+.hf{display:grid;grid-template-columns:150px 1fr 34px;gap:8px;align-items:center;margin:9px 0;font-size:13px}.hf .t{height:10px;background:var(--line);border-radius:6px}.hf i{display:block;height:10px;border-radius:6px;background:var(--acc2)}
+.ins{border-left:4px solid var(--acc);padding:2px 0 2px 12px;margin:10px 0;font-size:14px}.ins b{display:block}
+.read{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.read span{display:block;font-size:13px;color:var(--mut)}
+.load{padding:18px;border:1px dashed var(--line);border-radius:14px;color:var(--mut);text-align:center}
+.note{font-size:12px;color:var(--mut);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+
+.vt{display:inline-flex;margin-top:12px;border:1px solid var(--line);border-radius:99px;background:var(--card);overflow:hidden}
+.vt button{border:0;background:none;color:var(--mut);padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.vt button.on{background:var(--acc);color:#fff}
+html{-webkit-text-size-adjust:100%}.chips,.tabs{scroll-snap-type:x proximity}.chip{scroll-snap-align:start}
+html[data-view=phone] .hero,html[data-view=phone] .chips,html[data-view=phone] .tabs,html[data-view=phone] main{max-width:480px}
+html[data-view=phone] h1{font-size:28px}
+html[data-view=phone] .news{grid-template-columns:1fr}html[data-view=phone] .news .card:first-child{grid-column:auto}
+html[data-view=phone] .grid{grid-template-columns:repeat(2,1fr)}html[data-view=phone] .two{grid-template-columns:1fr}
+html[data-view=phone] .btn{flex:1 1 100%;text-align:center;padding:14px 16px;font-size:15px}
+html[data-view=phone] .chip{padding:10px 14px;font-size:15px}html[data-view=phone] .tabs a{padding:7px 12px;font-size:13px}
+html[data-view=phone] .hf{grid-template-columns:105px 1fr 28px}html[data-view=phone] .cname{font-size:24px}
+html[data-view=laptop] .hero,html[data-view=laptop] .chips,html[data-view=laptop] .tabs,html[data-view=laptop] main{max-width:1200px}
+html[data-view=laptop] .news{grid-template-columns:repeat(3,1fr)}html[data-view=laptop] .news .card:first-child{grid-column:1/-1}
+html[data-view=laptop] .news .card:first-child .art{height:170px}
+html[data-view=laptop] .grid{grid-template-columns:repeat(3,1fr)}html[data-view=laptop] .two{grid-template-columns:1fr 1fr}
+html[data-view=laptop] .hf{grid-template-columns:220px 1fr 40px}html[data-view=laptop] h1{font-size:40px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hi" id="hi"></div><h1>Country Pulse</h1><div class="sub">What is happening in each country, and what it means for pay. News and economy refresh daily after midnight.<div class="vt" role="group" aria-label="View"><button id="vp">📱 Phone</button><button id="vl">💻 Laptop</button></div></div></div>
+<div class="bar"><div class="chips" id="chips"></div>
+<div class="tabs"><a href="#s-news">News</a><a href="#s-eco">Economy</a><a href="#s-talent">Talent</a><a href="#s-law">Legislation</a><a href="#s-guide">Comp guidance</a><a href="#s-hist">History</a><a href="#s-cult">Culture</a><a href="#s-hof">Hofstede</a><a href="#s-harv">Harvard reads</a></div></div>
+<main>
+<div class="top"><div><div class="cname" id="cn"></div><div class="cmeta" id="cm"></div></div></div>
+<div id="newsbox"></div>
+<div class="top"><button class="btn" id="rf">Reload latest data</button><button class="btn alt" id="all">Load all countries</button><button class="btn alt" id="xl">Download Excel</button><span class="stat" id="st"></span></div>
+<div id="live"></div>
+<section id="s-hist"><h2>History</h2><p class="lead">Background, does not change daily.</p><div class="panel" id="hist"></div></section>
+<section id="s-cult"><h2>Culture and work life</h2><p class="lead">General overview.</p><div class="panel" id="cult"></div></section>
+<section id="s-hof"><h2>Hofstede cultural dimensions</h2><p class="lead">Scores 0–100 (Hofstede Insights, approximate). Read as tendencies, not rules for individuals.</p><div class="panel" id="hof"></div></section>
+<p class="note">This is one self-contained file. Each day (first open after midnight, or at midnight if left open) it fetches fresh data straight from public sources: newspaper and broadcaster feeds (through the rss2json service), Eurostat, the World Bank and the ECB. Figures can lag official releases, especially annual World Bank data, so verify before decisions. Hofstede scores are approximate: check at hofstede-insights.com.</p>
+<details class="panel"><summary><b>Optional: richer sections (talent, legislation, guidance, Harvard reads)</b></summary><p class="stat">Paste an Anthropic API key to have these sections written each day with web search. The key is kept only in this browser and calls are paid and billed to you. Leave blank to use the defaults.</p><input id="key" type="password" placeholder="sk-ant-…" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><br><br><button class="btn alt" id="ks">Save key</button> <button class="btn alt" id="kc">Remove key</button></details>
+</main>
+<script>
+var H=["Power distance","Individualism","Masculinity","Uncertainty avoidance","Long-term orientation","Indulgence"];
+// [name,flag,currency,capital,[pdi,idv,mas,uai,lto,ivr],history,culture]
+var C=[
+["India","🇮🇳","INR","New Delhi",[77,48,56,40,51,26],"Home to the Indus Valley civilisation and many empires, including the Mughals, then British rule until independence in 1947. Since 1991 market reforms it has become one of the world’s fastest-growing large economies.","Hierarchical and relationship-driven, with respect for seniority, strong family ties and great diversity of languages and regions; fast-growing IT, services and global capability centres, with high mobility and attrition among skilled staff."],
+["France","🇫🇷","EUR","Paris",[68,71,43,86,63,48],"A unified kingdom from the Middle Ages, France became a centralised monarchy, then the 1789 Revolution reshaped Europe. It has been a republic with a strong state and a founding EU member since 1957.","Strong hierarchy and expertise via elite schools; long lunches, a firm line between work and private life, formal manners, and a statutory 35-hour week with strong unions and collective agreements."],
+["Netherlands","🇳🇱","EUR","Amsterdam",[38,80,14,53,67,68],"A 17th century trading power of the Dutch Golden Age, later a constitutional monarchy, occupied in WWII and a founding EU member. Water management shaped its institutions.","Direct, consensus-driven (the polder model), flat hierarchies, high part-time work and strong work-life balance."],
+["Belgium","🇧🇪","EUR","Brussels",[65,75,54,94,82,57],"Independent since 1830, split by Dutch, French and German language communities and a federal state with three regions. Brussels hosts the EU institutions.","Pragmatic compromise between regions, strong rules and automatic wage indexation, formal hierarchy with a love of good food and negotiation."],
+["Norway","🇳🇴","NOK","Oslo",[31,69,8,50,35,55],"Under Danish then Swedish rule until independence in 1905, occupied in WWII, and transformed by North Sea oil from the 1970s. Outside the EU but in the EEA.","Egalitarian, trust-based, informal, high union density and a short working week, with family time and nature highly valued."],
+["Sweden","🇸🇪","SEK","Stockholm",[31,71,5,29,53,78],"A Baltic power in the 17th century, neutral through two world wars, built a broad welfare state in the 20th century and joined the EU in 1995 and NATO in 2024.","Consensus (\"lagom\"), flat structures, low status display, strong parental leave and collective agreements instead of statutory minimum wages."],
+["Denmark","🇩🇰","DKK","Copenhagen",[18,74,16,23,35,70],"One of Europe’s oldest monarchies, once ruling Norway and parts of the Baltic, now a welfare state in the EU since 1973 with its own currency.","Very flat, trusting and informal; the flexicurity model combines easy hiring and firing with generous benefits; hygge and work-life balance."],
+["Finland","🇫🇮","EUR","Helsinki",[33,63,26,59,38,57],"Part of Sweden, then a Russian grand duchy, independent in 1917, fought wars with the USSR and joined the EU in 1995. Joined NATO in 2023.","Plain-spoken, trust in institutions, equality, sauna culture, strong education and high union coverage."],
+["Germany","🇩🇪","EUR","Berlin",[35,67,66,65,83,40],"Unified in 1871, divided after WWII and reunified in 1990. Now Europe’s largest economy and an EU anchor with a strong industrial base.","Structure, precision and engineering quality; co-determination with works councils, sector wage agreements, clear roles and punctuality."],
+["Italy","🇮🇹","EUR","Rome",[50,76,70,75,61,30],"From the Roman Empire and Renaissance city-states to unification in 1861, a founding EU member and a major manufacturing economy with strong regional differences.","Relationship-driven, family and local networks matter, style and craftsmanship are valued, and sector-wide collective agreements are common."],
+["Czech Republic","🇨🇿","CZK","Prague",[57,58,57,74,70,29],"Heartland of the Kingdom of Bohemia, part of Czechoslovakia from 1918, communist rule until the 1989 Velvet Revolution, and the EU since 2004.","Skeptical humour, pragmatism, a strong manufacturing and engineering tradition and rising wages with a tight labour market."],
+["United Kingdom","🇬🇧","GBP","London",[35,89,66,35,51,69],"Union of England, Scotland, Wales and Northern Ireland, with a global empire and early industrial revolution; left the EU in 2020.","Individualist and market-oriented, indirect politeness, performance-linked pay, flexible labour market and weaker union coverage."],
+["Ireland","🇮🇪","EUR","Dublin",[28,70,68,35,24,65],"Independent from the UK in 1922, long emigration, then rapid growth as a hub for multinationals, tech and pharma after the 1990s.","Friendly, informal and relationship-based, humour, strong multinational presence and high mobility among young professionals."],
+["Hungary","🇭🇺","HUF","Budapest",[46,80,88,82,58,31],"A medieval kingdom, part of Austria-Hungary, a communist state post-1945, a 1956 uprising and the EU since 2004.","Competitive and status-conscious, rule-oriented, strong manufacturing and automotive investment, growing service centres."],
+["Poland","🇵🇱","PLN","Warsaw",[68,60,64,93,38,29],"A large medieval commonwealth, partitioned in the 18th century, restored in 1918, then Solidarity and 1989 transition. EU member since 2004.","Hierarchical, formal and loyal; strong shared services and tech talent; high educational attainment and fast wage growth."],
+["Portugal","🇵🇹","EUR","Lisbon",[63,27,31,99,28,33],"A pioneer of the Age of Discovery, a global empire, a dictatorship until the 1974 Carnation Revolution, and an EU member since 1986.","Collectivist, warm and relationship-driven, hierarchy is respected, strong need for job security and rules; growing digital nomad and tech scene."],
+["Lithuania","🇱🇹","EUR","Vilnius",[42,60,19,65,82,16],"The medieval Grand Duchy of Lithuania, part of the Polish union and the Russian empire, Soviet-occupied, and the first republic to declare independence in 1990. EU and NATO since 2004.","Reserved and pragmatic, high long-term focus, strong in fintech and IT services, and relatively low indulgence."],
+["Romania","🇷🇴","RON","Bucharest",[90,30,42,90,52,20],"Formed from Wallachia and Moldavia in 1859, communist until 1989 and an EU member since 2007, with fast growth in IT and outsourcing.","Strongly hierarchical and relationship-oriented, high need for clear rules and job security, and a skilled, multilingual workforce."]];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function url(u){return typeof u==="string"&&/^https:\/\//.test(u)?u:null}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function ld(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var cur=0;
+function setView(v){document.documentElement.setAttribute("data-view",v);try{localStorage.setItem("cp:view",v)}catch(e){}document.getElementById("vp").classList.toggle("on",v==="phone");document.getElementById("vl").classList.toggle("on",v==="laptop")}
+var sv0=null;try{sv0=localStorage.getItem("cp:view")}catch(e){}
+setView(sv0||(window.innerWidth<760?"phone":"laptop"));
+document.getElementById("vp").onclick=function(){setView("phone")};document.getElementById("vl").onclick=function(){setView("laptop")};
+
+var hr=new Date().getHours();document.getElementById("hi").textContent=(hr<12?"Good morning":hr<18?"Good afternoon":"Good evening")+" · "+new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+var chips=document.getElementById("chips");
+C.forEach(function(c,i){var b=document.createElement("button");b.className="chip";b.textContent=c[1]+" "+c[0];b.onclick=function(){pick(i)};chips.appendChild(b)});
+var CO={"India": ["IND", "IN", 0, ["https://www.thehindu.com/news/national/feeder/default.rss", "https://indianexpress.com/section/india/feed/", "https://timesofindia.indiatimes.com/rssfeedstopstories.cms", "https://feeds.feedburner.com/ndtvnews-top-stories"]], "France": ["FRA", "FR", 1, ["https://www.lemonde.fr/rss/une.xml", "https://www.france24.com/en/france/rss"]], "Netherlands": ["NLD", "NL", 1, ["https://feeds.nos.nl/nosnieuwsalgemeen", "https://www.nrc.nl/rss/"]], "Belgium": ["BEL", "BE", 1, ["https://www.vrt.be/vrtnws/en.rss.articles.xml", "https://www.brusselstimes.com/feed"]], "Norway": ["NOR", "NO", 0, ["https://www.nrk.no/toppsaker.rss", "https://www.aftenposten.no/rss"]], "Sweden": ["SWE", "SE", 0, ["https://www.svt.se/nyheter/rss.xml", "https://www.thelocal.se/feed"]], "Denmark": ["DNK", "DK", 0, ["https://www.dr.dk/nyheder/service/feeds/senestenyt", "https://www.thelocal.dk/feed"]], "Finland": ["FIN", "FI", 1, ["https://feeds.yle.fi/uutiset/v1/majorHeadlines/YLE_NEWS.rss", "https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_NEWS"]], "Germany": ["DEU", "DE", 1, ["https://www.tagesschau.de/index~rss2.xml", "https://www.spiegel.de/schlagzeilen/index.rss"]], "Italy": ["ITA", "IT", 1, ["https://www.ansa.it/sito/ansait_rss.xml", "https://xml2.corriereobjects.it/rss/homepage.xml"]], "Czech Republic": ["CZE", "CZ", 0, ["https://www.irozhlas.cz/rss/irozhlas", "https://english.radio.cz/rss"]], "United Kingdom": ["GBR", "UK", 0, ["https://feeds.bbci.co.uk/news/uk/rss.xml", "https://www.theguardian.com/uk/rss"]], "Ireland": ["IRL", "IE", 1, ["https://www.rte.ie/news/rss/news-headlines.xml", "https://www.irishtimes.com/arc/outboundfeeds/feed-news/"]], "Hungary": ["HUN", "HU", 0, ["https://hungarytoday.hu/feed/", "https://telex.hu/rss"]], "Poland": ["POL", "PL", 0, ["https://notesfrompoland.com/feed/", "https://www.tvn24.pl/najnowsze.xml"]], "Portugal": ["PRT", "PT", 1, ["https://www.publico.pt/rss", "https://rr.sapo.pt/rss"]], "Lithuania": ["LTU", "LT", 1, ["https://www.lrt.lt/rss/naujienos", "https://www.lrt.lt/en/rss"]], "Romania": ["ROU", "RO", 0, ["https://www.romania-insider.com/feed", "https://www.digi24.ro/rss"]]};
+var SNAP={"India": {"day": "", "at": "2026-12-20T00:00:00Z", "news": [{"h": "West Bengal coal mine blast: death toll rises to 46", "s": "Rescue work at the Chinakuri mine near Asansol is in its final stages; Eastern Coalfields is restoring power and pumping in phases.", "src": "The News Insight / DT Next", "url": "https://enewsinsight.com/tni-daily-newsletter-december-19-2026/", "img": ""}, {"h": "Centre to bring Bill raising FDI in public sector banks; Canada commits $250 bn over 15 years", "s": "Two investment headlines from The Hindu’s front page on 19 December.", "src": "The Hindu (via NextIAS)", "url": "https://www.nextias.com/ca/headlines-of-the-day/19-12-2026/91375", "img": ""}, {"h": "India to join Horizon Europe research funding from January", "s": "India and the EU signed the agreement on 16 December, opening EU innovation funding to Indian researchers and firms.", "src": "Indian Opinion digest", "url": "https://indianopinion.org/today-in-india-19-december-2026", "img": ""}, {"h": "Mehul Choksi declared Fugitive Economic Offender in PNB fraud case", "s": "A Mumbai special court’s order lets the ED begin proceedings to confiscate linked property.", "src": "Metro Mirror", "url": "https://metromirrornews.wordpress.com/2026/12/19/saturday-morning-headlines-december-19-2026/", "img": ""}, {"h": "Delhi court orders FIR against Sonia Gandhi over voter-list complaint", "s": "Police registered the case after a court order; Congress calls it political vendetta.", "src": "The News Insight", "url": "https://enewsinsight.com/tni-evening-news-headlines-december-19-2026/", "img": ""}], "eco": {"gdp": "7.9% Jul–Sep 2026; RBI FY27 forecast 7.5%", "infl": "6.17% CPI Nov 2026 (food 9.04%)", "rate": "6.00% RBI repo, +50 bps on 4 Dec 2026", "unemp": null, "wage": "9.1% projected pay rise for 2027 (Aon)", "fx": "About 92 per US dollar (mid-Dec 2026)", "sum": "Growth is strong but inflation is above RBI’s 6% upper limit for a second month, driven by food. RBI hiked rates twice since October and keeps a tightening stance. Next CPI release is 12 Jan 2027 and the next RBI meeting is 3–5 Feb 2027."}, "sect": ["Electronics and rare-earth magnet manufacturing", "Data centres and digital infrastructure", "Rooftop solar and clean energy", "NBFCs and financial services"], "talent": ["Attrition rose to 18% in 2026 from 16.2% (Aon)", "NBFCs lead pay rises at 10.1%; tech services trail near 6.6%", "Life insurance attrition is above 50%", "India tops global hiring optimism for Q4 2026 (ManpowerGroup)"], "law": ["Four Labour Codes in force since 21 Nov 2025; central rules notified 8 May 2026", "State rules are uneven; national floor wage and gig-worker schemes are still pending", "Bill to raise FDI in public sector banks is coming", "India–EU trade deal signed 16 Dec 2026"], "guide": ["A 9.1% budget against 6.17% inflation leaves about 3 points of real gain", "Concentrate increases on scarce skills and flight-risk talent", "Re-cut CTC structures for the Labour Codes and test PF and gratuity costs", "Consider support for lower grades hit by food inflation", "Watch 12 Jan CPI and the February RBI meeting"], "harv": []}};
+var DATA=ld("cp:data")||{countries:{}},D0=today(),busy=false;if(!DATA.countries.India)DATA.countries.India=SNAP.India;
+function fresh(n){var d=DATA.countries[n];return d&&d.day===today()}
+async function fj(u,t,o){var c=new AbortController(),id=setTimeout(function(){c.abort()},t||20000);try{o=o||{};o.signal=c.signal;var r=await fetch(u,o);return await r.json()}finally{clearTimeout(id)}}
+function strip(x){return String(x||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim()}
+async function getNews(feeds){var it=[],now=Date.now();
+ await Promise.all(feeds.map(async function(f){try{var j=await fj("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(f));if(j.status!=="ok")return;var src=(j.feed&&j.feed.title)||"";
+  (j.items||[]).forEach(function(i){var t=Date.parse(String(i.pubDate||"").replace(" ","T")+"Z");var im=i.thumbnail||(i.enclosure&&i.enclosure.link&&/image/.test(i.enclosure.type||"image")?i.enclosure.link:"");
+   it.push({h:strip(i.title),s:strip(i.description).slice(0,220),src:strip(src),url:i.link,img:im,t:isNaN(t)?now:t})})}catch(e){}}));
+ it.sort(function(a,b){return b.t-a.t});var recent=it.filter(function(x){return now-x.t<36*36e5});if(recent.length>=3)it=recent;
+ var seen={},by={},mix=[];it.forEach(function(x){var k=x.h.toLowerCase().slice(0,60);if(!k||seen[k])return;seen[k]=1;(by[x.src]=by[x.src]||[]).push(x)});
+ while(mix.length<5&&Object.keys(by).some(function(s){return by[s].length})){Object.keys(by).forEach(function(s){if(by[s].length&&mix.length<5)mix.push(by[s].shift())})}
+ return mix.map(function(x){return {h:x.h,s:x.s,src:x.src,url:x.url,img:x.img}})}
+async function wbq(iso,ind){try{var j=await fj("https://api.worldbank.org/v2/country/"+iso+"/indicator/"+ind+"?format=json&mrnev=1");var r=j[1][0];return r.value.toFixed(1)+"% ("+r.date+")"}catch(e){return null}}
+async function hicp(geo){if(geo==="IN")return null;try{var j=await fj("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?geo="+geo+"&coicop=CP00&unit=RCH_A&lang=en&lastTimePeriod=1");return Object.values(j.value)[0].toFixed(1)+"% y/y HICP ("+Object.keys(j.dimension.time.category.index)[0]+")"}catch(e){return null}}
+var ECB=null;async function ecb(){if(ECB)return ECB;try{var j=await fj("https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.MRR_FR.LEV?lastNObservations=1&format=jsondata");var s=Object.values(j.dataSets[0].series)[0].observations;var v=Object.values(s)[0][0];var v2=j.structure.dimensions.observation[0].values;ECB=v.toFixed(2)+"% ECB main refinancing rate ("+v2[v2.length-1].id+")"}catch(e){ECB=null}return ECB}
+async function llm(name,eco){var key=ld("cp:key");if(!key)return {};
+ var q="Today is "+new Date().toDateString()+". Use web search to brief a compensation and total rewards analyst on "+name+". Latest known figures: "+JSON.stringify(eco)+". Return ONLY JSON with keys: wage (latest wage growth with date), sum (3 sentences on economic situation), sect (4 short strings: emerging sectors), talent (4 short strings: talent availability, skills shortages, attrition, labour market), law (4 short strings: legislation or decisions this year affecting the market, incl. EU Pay Transparency Directive status where relevant and minimum wage changes), guide (5 short practical strings for a compensation analyst), harv (up to 3 {t,u,n}: recent Harvard Business Review, Harvard Law or Kennedy School articles about this country or region, https urls from search only; empty list if none). No markdown.";
+ try{var r=await fj("https://api.anthropic.com/v1/messages",180000,{method:"POST",headers:{"x-api-key":key,"anthropic-version":"2023-06-01","content-type":"application/json","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:3500,tools:[{type:"web_search_20250305",name:"web_search",max_uses:5}],messages:[{role:"user",content:q}]})});
+  var t=r.content.filter(function(b){return b.type==="text"}).map(function(b){return b.text}).join("");return JSON.parse(t.match(/\{[\s\S]*\}/)[0])}catch(e){return {}}}
+async function fetchCountry(name){var c=CO[name],euro=c[2];
+ var r=await Promise.all([getNews(c[3]),wbq(c[0],"NY.GDP.MKTP.KD.ZG"),wbq(c[0],"SL.UEM.TOTL.ZS"),hicp(c[1]),wbq(c[0],"FP.CPI.TOTL.ZG"),euro?ecb():null]);
+ var eco={gdp:r[1],unemp:r[2],infl:r[3]||r[4],rate:euro?r[5]:(c[1]==="IN"?"RBI repo rate: check rbi.org.in":"Own central bank sets the rate: check national bank"),fx:euro?"Euro area":"Own currency"};
+ var x=await llm(name,eco);eco.wage=x.wage;eco.sum=x.sum;
+ if(!r[0].length&&!(eco.gdp||eco.unemp||eco.infl)&&DATA.countries[name])return false;
+ DATA.countries[name]={day:(eco.gdp||eco.unemp||eco.infl)?today():"",at:new Date().toISOString(),news:r[0],eco:eco,sect:x.sect||[],talent:x.talent||[],
+  law:x.law||(c[1]==="IN"?["The four Labour Codes took effect on 21 Nov 2025 and central rules were notified on 8 May 2026; state rules vary. Check current status."]:(c[1]!=="NO"&&c[1]!=="UK"?["EU Pay Transparency Directive (2023/970): member states had to transpose it by 7 June 2026; check national status."]:[])),
+  guide:x.guide||["Compare increases against the latest inflation figure above to judge real pay growth.","Review pay ranges against current market data for high-attrition roles.","Check national minimum wage and pay-transparency rules before finalising ranges."],harv:x.harv||[]};
+ sv("cp:data",DATA)}
+async function refresh(i,quiet){if(busy)return;busy=true;var n=C[i][0];var st=document.getElementById("st");st.textContent="Fetching today’s data for "+n+"…";
+ var ok=true;try{ok=await fetchCountry(n)}catch(e){ok=false}
+ busy=false;if(cur===i)pick(i,true);if(ok===false)st.textContent="Live data could not load here (blocked or offline). Showing the last saved copy. Open the hosted link in Chrome or Safari."}
+document.addEventListener("click",function(e){if(e.target.id==="ks"){sv("cp:key",document.getElementById("key").value.trim());document.getElementById("key").value="";document.getElementById("st").textContent="Key saved. Use Reload to apply."}if(e.target.id==="kc"){try{localStorage.removeItem("cp:key")}catch(x){}document.getElementById("st").textContent="Key removed."}});
+function pick(i,nofetch){cur=i;[].forEach.call(chips.children,function(b,j){b.classList.toggle("on",j===i)});var c=C[i];
+ document.getElementById("cn").textContent=c[1]+" "+c[0];document.getElementById("cm").textContent="Capital "+c[3]+" · Currency "+c[2];
+ document.getElementById("hist").innerHTML="<p>"+esc(c[5])+"</p>";document.getElementById("cult").innerHTML="<p>"+esc(c[6])+"</p>";hof(c);
+ var d=DATA.countries[c[0]];
+ if(d){render(d,d.at);if(!nofetch&&!fresh(c[0]))refresh(i)}else{document.getElementById("newsbox").innerHTML="";document.getElementById("live").innerHTML='<div class="load">Gathering today’s brief…</div>';if(!nofetch)refresh(i)}}
+function hof(c){var s=c[4],h="";var tip=[
+["Hierarchical pay grades, clear job levels and visible status differences","Narrow pay bands and flatter, transparent structures"],
+["Individual performance and personal bonuses motivate","Team, group and tenure-based rewards fit better"],
+["Competitive, performance and recognition-driven culture; stretch targets work","Quality of life, fairness and flexibility matter more than winning"],
+["Prefer fixed pay, guaranteed benefits and job security over variable pay","Comfortable with variable pay, equity and risk"],
+["Long-term incentives, career development and retention awards fit","Short-term rewards and quick recognition work better"],
+["Perks, leisure and flexibility are valued","Restraint and duty norms: favour practical, modest rewards"]];
+ s.forEach(function(v,i){h+='<div class="hf"><span>'+H[i]+'</span><div class="t"><i style="width:'+v+'%"></i></div><b>'+v+'</b></div>'});
+ h+='<h3 style="margin-top:16px;font-size:16px">What it implies for reward design</h3>';
+ s.forEach(function(v,i){var t=v>=60?tip[i][0]:v<=40?tip[i][1]:"";if(t)h+='<div class="ins"><b>'+H[i]+" · "+(v>=60?"high":"low")+"</b>"+esc(t)+"</div>"});
+ document.getElementById("hof").innerHTML=h}
+function li(a){return (a||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("")}
+function render(d,gen){var e=d.eco||{},h="";
+ h+='<section id="s-news"><h2>Front page: top 5 today</h2><p class="lead">Local newspapers and broadcasters, latest stories.</p><div class="news">';
+ var g=["#7c2d12,#ea580c","#0b3d5c,#0f766e","#1e3a8a,#4c6ef5","#3b2a5e,#862e9c","#14532d,#2b8a3e"];
+ (d.news||[]).slice(0,5).forEach(function(n,i){var u=url(n.url),im=url(n.img);h+='<article class="card"><div class="art" style="background:linear-gradient(135deg,'+g[i%5].split(",")[0]+','+g[i%5].split(",")[1]+')"><b>#'+(i+1)+'</b>'+(im?'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(im)+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()">':'📰')+'</div><div class="bd"><h3>'+esc(n.h)+'</h3><p>'+esc(n.s)+'</p><span class="stat">'+esc(n.src)+'</span>'+(u?'<a class="btn" style="align-self:flex-start" target="_blank" rel="noopener" href="'+esc(u)+'">Read more →</a>':'')+'</div></article>'});
+ if(!(d.news||[]).length)h+='<div class="load">No stories could be fetched in the last run.</div>';
+ h+='</div></section><!--S--><section id="s-eco"><h2>Economy</h2><div class="grid">';
+ [["GDP growth",e.gdp],["Inflation",e.infl],["Policy rate",e.rate],["Unemployment",e.unemp],["Wage growth",e.wage,"Needs optional API key"],["Currency note",e.fx]].forEach(function(k){h+='<div class="k"><small>'+k[0]+'</small><strong>'+esc(k[1]||k[2]||"Not loaded. Tap Reload.")+'</strong></div>'});
+ h+='</div>'+(e.sum?'<div class="panel"><h3>Economic situation</h3><p>'+esc(e.sum)+'</p></div>':'')+'<div class="panel"><h3>Emerging sectors</h3><ul>'+(li(d.sect)||"<li>Not available in this run.</li>")+'</ul></div></section>';
+ h+='<section id="s-talent"><h2>Talent availability</h2><div class="panel"><ul>'+(li(d.talent)||"<li>Not available in this run.</li>")+'</ul></div></section>';
+ h+='<section id="s-law"><h2>Legislation affecting the market this year</h2><div class="panel"><ul>'+li(d.law)+'</ul></div></section>';
+ h+='<section id="s-guide"><h2>Guidance for the compensation analyst</h2><div class="panel"><ul>'+li(d.guide)+'</ul></div></section>';
+ h+='<section id="s-harv"><h2>Harvard reads</h2><p class="lead">Recent Harvard articles relevant to this country or region.</p><div class="panel">';
+ var hv=(d.harv||[]).filter(function(x){return url(x.u)});
+ h+=hv.length?hv.map(function(x){return '<a class="read" target="_blank" rel="noopener" href="'+esc(url(x.u))+'">'+esc(x.t)+'<span>'+esc(x.n)+'</span></a>'}).join(""):"<p class='stat'>No country-specific Harvard article found in the last run.</p>";
+ h+='</div></section>';
+ var p=h.split("<!--S-->");document.getElementById("newsbox").innerHTML=p[0];document.getElementById("live").innerHTML=p[1];document.getElementById("st").textContent="Data generated: "+(gen?new Date(gen).toLocaleString():"unknown")}
+document.getElementById("rf").onclick=function(){refresh(cur)};
+document.getElementById("all").onclick=async function(){var b=this;b.disabled=true;for(var i=0;i<C.length;i++){if(fresh(C[i][0]))continue;document.getElementById("st").textContent="Loading "+C[i][0]+" ("+(i+1)+"/"+C.length+")…";await refresh(i)}document.getElementById("st").textContent="All countries loaded.";b.disabled=false};
+document.getElementById("xl").onclick=function(){
+ var S={news:[["Country","#","Headline","Summary","Source","Link"]],eco:[["Country","GDP","Inflation","Policy rate","Unemployment","Wage growth","Currency","Summary"]],lists:[["Country","Section","Item"]],harv:[["Country","Title","Link","Note"]],hist:[["Country","Capital","Currency","History","Culture"]],hof:[["Country"].concat(H)]};
+ C.forEach(function(c){S.hist.push([c[0],c[3],c[2],c[5],c[6]]);S.hof.push([c[0]].concat(c[4]));var d=DATA&&DATA.countries&&DATA.countries[c[0]];if(!d)return;var e=d.eco||{};
+  (d.news||[]).forEach(function(n,i){S.news.push([c[0],i+1,n.h,n.s,n.src,url(n.url)||""])});
+  S.eco.push([c[0],e.gdp,e.infl,e.rate,e.unemp,e.wage,e.fx,e.sum]);
+  [["Emerging sectors",d.sect],["Talent",d.talent],["Legislation",d.law],["Comp guidance",d.guide]].forEach(function(p){(p[1]||[]).forEach(function(x){S.lists.push([c[0],p[0],x])})});
+  (d.harv||[]).forEach(function(x){S.harv.push([c[0],x.t,url(x.u)||"",x.n])})});
+ var wb=XLSX.utils.book_new();
+ [["Top news",S.news],["Economy",S.eco],["Sectors-Talent-Law-Guide",S.lists],["Harvard reads",S.harv],["History-Culture",S.hist],["Hofstede",S.hof]].forEach(function(p){var ws=XLSX.utils.aoa_to_sheet(p[1]);ws["!cols"]=p[1][0].map(function(){return {wch:28}});XLSX.utils.book_append_sheet(wb,ws,p[0])});
+ XLSX.writeFile(wb,"europe-pulse-"+new Date().toISOString().slice(0,10)+".xlsx")};
+function chk(){if(D0!==today()){D0=today();refresh(cur)}}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setInterval(chk,60000);
+pick(0);
+</script>
+</body>
+</html>
